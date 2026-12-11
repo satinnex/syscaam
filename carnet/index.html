@@ -102,6 +102,7 @@
   .tarjeta .meta{font-size:12px;color:var(--suave);margin-bottom:4px;text-transform:uppercase;letter-spacing:.6px;font-weight:700}
   .tarjeta p{margin:6px 0 0;color:#36435a;font-size:15px;line-height:1.5;white-space:pre-line}
   .tarjeta .btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:800;font-size:14px;text-decoration:none;color:var(--azul2)}
+  .tarjeta .img.flyer{aspect-ratio:auto;height:auto;max-height:none;object-fit:contain;background:#fff}
   .destacada{border:2px solid var(--amarillo)}
   .destacada .meta{color:var(--cuo)}
   .ig{width:100%;border:0;min-height:560px;display:block;background:#fff}
@@ -337,7 +338,7 @@ function pintarContenido(){
   if (club.instagram) h += `<a class="banner" href="https://instagram.com/${esc(usuarioIG(club.instagram))}" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><div><b>Seguinos en Instagram</b><small>@${esc(usuarioIG(club.instagram))} · fotos, resultados y más</small></div></a>`;
   h += C.novedades.length ? C.novedades.map(n => {
     const ig = linkIG(n.l);
-    return `<article class="tarjeta ${n.dest ? 'destacada' : ''}">${n.img ? `<img class="img" src="${esc(n.img)}" alt="" loading="lazy">` : ''}
+    return `<article class="tarjeta ${n.dest ? 'destacada' : ''}">${n.img ? `<img class="img flyer" src="${esc(n.img)}" alt="" loading="lazy">` : ''}
       <div class="tx"><div class="meta">${n.dest ? '★ Destacado · ' : ''}${fechaLinda(n.f)}${n.d ? ' · ' + esc(n.d) : ''}</div><h3>${esc(n.ti)}</h3>${n.t ? `<p>${esc(n.t)}</p>` : ''}
       ${n.l && !ig ? `<a class="btn" href="${esc(n.l)}" target="_blank" rel="noopener">Ver más →</a>` : ''}</div>
       ${ig ? `<iframe class="ig" src="${ig}" loading="lazy" title="Publicación de Instagram"></iframe>` : ''}</article>`;
